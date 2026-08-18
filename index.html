@@ -1,0 +1,686 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Something I Need To Tell You ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#08030b;
+    color:white;
+    overflow-x:hidden;
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:30px 20px;
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    background:
+      radial-gradient(circle at 20% 20%,#ff2f6d33,transparent 30%),
+      radial-gradient(circle at 80% 70%,#9b27ff33,transparent 30%),
+      linear-gradient(135deg,#08030b,#180612,#08030b);
+}
+
+.glow{
+    position:absolute;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.35;
+    animation:moveGlow 8s infinite alternate ease-in-out;
+}
+
+.glow.one{
+    background:#ff2468;
+    top:5%;
+    left:-10%;
+}
+
+.glow.two{
+    background:#8e44ff;
+    bottom:0;
+    right:-10%;
+    animation-delay:2s;
+}
+
+@keyframes moveGlow{
+    from{transform:translate(0,0) scale(1);}
+    to{transform:translate(80px,-40px) scale(1.3);}
+}
+
+/* STARS */
+
+.stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-2;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:.5;
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.15;transform:scale(.7);}
+    to{opacity:1;transform:scale(1.5);}
+}
+
+/* FIRST SCREEN */
+
+#home{
+    text-align:center;
+}
+
+.intro{
+    max-width:700px;
+    animation:fadeUp 1.5s ease;
+}
+
+.small{
+    color:#ff8baa;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:clamp(42px,12vw,90px);
+    line-height:1;
+    margin-bottom:25px;
+    background:linear-gradient(90deg,#fff,#ff7fa4,#fff);
+    background-size:200%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:shine 4s infinite linear;
+}
+
+@keyframes shine{
+    to{background-position:200% center;}
+}
+
+.subtitle{
+    color:#d7c6ce;
+    font-size:17px;
+    line-height:1.7;
+    margin-bottom:35px;
+}
+
+.enter{
+    border:none;
+    color:white;
+    background:linear-gradient(135deg,#ff3f78,#a936ff);
+    padding:17px 35px;
+    border-radius:50px;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 0 35px #ff3f7866;
+    transition:.3s;
+}
+
+.enter:hover{
+    transform:scale(1.07);
+    box-shadow:0 0 55px #ff3f78aa;
+}
+
+.tap{
+    display:block;
+    margin-top:15px;
+    color:#8d7882;
+    font-size:12px;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* CONFESSION */
+
+#confession{
+    display:none;
+}
+
+.card{
+    width:min(700px,100%);
+    padding:35px 28px;
+    border:1px solid #ffffff18;
+    border-radius:30px;
+    background:#ffffff08;
+    backdrop-filter:blur(20px);
+    box-shadow:0 20px 80px #00000055;
+    text-align:center;
+    animation:cardIn 1.2s ease;
+}
+
+@keyframes cardIn{
+    from{
+        opacity:0;
+        transform:scale(.85) translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+.heart{
+    font-size:55px;
+    animation:heartbeat 1.4s infinite;
+    margin-bottom:15px;
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1);}
+    15%{transform:scale(1.2);}
+    30%{transform:scale(1);}
+}
+
+.card h2{
+    font-size:clamp(30px,8vw,55px);
+    margin-bottom:25px;
+}
+
+.letter{
+    text-align:left;
+    color:#e8dce2;
+    font-size:16px;
+    line-height:1.9;
+}
+
+.letter p{
+    margin-bottom:20px;
+}
+
+.highlight{
+    color:#ff7198;
+    font-weight:600;
+}
+
+/* BIG LOVE */
+
+#love{
+    display:none;
+    text-align:center;
+}
+
+.love-title{
+    font-size:clamp(55px,15vw,120px);
+    font-weight:900;
+    background:linear-gradient(90deg,#ff416c,#ff8cae,#b84dff,#ff416c);
+    background-size:300%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:loveShine 4s linear infinite;
+}
+
+@keyframes loveShine{
+    to{background-position:300% center;}
+}
+
+.love-sub{
+    margin-top:20px;
+    color:#d7c6ce;
+    font-size:18px;
+}
+
+/* QUESTION */
+
+#question{
+    display:none;
+    text-align:center;
+}
+
+.question-box{
+    max-width:600px;
+}
+
+.question-box h2{
+    font-size:clamp(35px,9vw,65px);
+    margin-bottom:20px;
+}
+
+.question-box p{
+    color:#cdbdc5;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.yes{
+    border:none;
+    padding:15px 35px;
+    border-radius:40px;
+    color:white;
+    font-size:16px;
+    background:linear-gradient(135deg,#ff3c75,#a92cff);
+    cursor:pointer;
+    box-shadow:0 0 30px #ff3c7566;
+}
+
+.always{
+    display:none;
+    margin-top:35px;
+    font-size:25px;
+    color:#ff87a6;
+    animation:fadeUp 1s ease;
+}
+
+/* FLOATING HEARTS */
+
+.float-heart{
+    position:fixed;
+    bottom:-30px;
+    pointer-events:none;
+    animation:floatUp linear forwards;
+    z-index:20;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) rotate(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+    .card{
+        padding:30px 22px;
+    }
+
+    .letter{
+        font-size:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+</div>
+
+<div class="stars" id="stars"></div>
+
+<!-- FIRST PAGE -->
+
+<section id="home">
+
+    <div class="intro">
+
+        <div class="small">A little something for you</div>
+
+        <h1>Hey, You.</h1>
+
+        <div class="subtitle">
+            I know we've only known each other for three days...
+            <br>
+            but somehow, I already have something I can't keep to myself.
+        </div>
+
+        <button class="enter" onclick="startConfession()">
+            Click here ❤️
+        </button>
+
+        <span class="tap">I promise it's worth the click.</span>
+
+    </div>
+
+</section>
+
+
+<!-- CONFESSION -->
+
+<section id="confession">
+
+    <div class="card">
+
+        <div class="heart">❤️</div>
+
+        <h2>I need to tell you something...</h2>
+
+        <div class="letter">
+
+            <p>
+                Okay... I honestly don't even know how to start this.
+                We've literally only known each other for <span class="highlight">three days</span>,
+                and maybe that sounds crazy.
+            </p>
+
+            <p>
+                Three days isn't a long time. I know that.
+                But sometimes you meet someone and somehow,
+                in such a short amount of time, they start feeling
+                different from everyone else.
+            </p>
+
+            <p>
+                And that's exactly what happened with you.
+            </p>
+
+            <p>
+                I started talking to you and before I even realized it,
+                I started looking forward to your messages.
+                Your little replies, the way you talk, the way you exist...
+                somehow all of it started making my day a little better.
+            </p>
+
+            <p>
+                I don't want to pretend that I've known you forever,
+                because I haven't.
+                I still have so much to learn about you.
+                Your favourite things, your dreams, your fears,
+                the little things that make you smile...
+                I want to know all of them.
+            </p>
+
+            <p>
+                But even after just these three days,
+                there's something I know for sure.
+            </p>
+
+            <p>
+                <span class="highlight">
+                    I really, really like you.
+                </span>
+            </p>
+
+            <p>
+                And somewhere between our conversations,
+                I think I started falling for you.
+            </p>
+
+            <p>
+                Maybe it's too soon to say all of this.
+                Maybe I'm being stupidly honest.
+                But I don't want to hide it just because
+                the timing isn't "perfect."
+            </p>
+
+            <p>
+                Because if I kept this to myself,
+                I'd probably regret not telling you.
+            </p>
+
+            <p>
+                So here I am...
+                putting all my embarrassment aside
+                and saying the simplest thing I can.
+            </p>
+
+            <p>
+                <span class="highlight">
+                    I like you.
+                    More than I expected.
+                    More than I probably should after only three days.
+                </span>
+            </p>
+
+            <p>
+                And yes...
+                I think I'm falling in love with you.
+            </p>
+
+        </div>
+
+        <button class="enter" onclick="showLove()">
+            There's one more thing... 💗
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- LOVE REVEAL -->
+
+<section id="love">
+
+    <div>
+
+        <div class="small">So here's the truth...</div>
+
+        <div class="love-title">
+            I LOVE YOU.
+        </div>
+
+        <div class="love-sub">
+            And I wanted you to hear it from me. ❤️
+        </div>
+
+        <br><br>
+
+        <button class="enter" onclick="showQuestion()">
+            Keep going...
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL QUESTION -->
+
+<section id="question">
+
+    <div class="question-box">
+
+        <div class="heart">💗</div>
+
+        <h2>So, Zoya...</h2>
+
+        <p>
+            I don't know where this little story is going.
+            Maybe it's just the beginning of something beautiful,
+            or maybe it's simply a moment we'll remember someday.
+            <br><br>
+            But I'd really like to find out.
+        </p>
+
+        <p>
+            <strong>Will you give me a chance?</strong>
+        </p>
+
+        <div class="buttons">
+
+            <button class="yes" onclick="sayYes()">
+                Yes ❤️
+            </button>
+
+        </div>
+
+        <div class="always" id="always">
+            Then let's make these three days<br>
+            the beginning of something beautiful. ❤️
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* STARS */
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<90;i++){
+
+    const star=document.createElement("div");
+
+    star.className="star";
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDelay=Math.random()*3+"s";
+
+    stars.appendChild(star);
+}
+
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.className="float-heart";
+
+    const hearts=["❤️","💗","💖","💕","💘","✨"];
+
+    heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(12+Math.random()*20)+"px";
+    heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },11000);
+}
+
+setInterval(createHeart,700);
+
+
+/* PAGE TRANSITIONS */
+
+function startConfession(){
+
+    document.getElementById("home").style.display="none";
+
+    const confession=document.getElementById("confession");
+
+    confession.style.display="flex";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+    burst();
+}
+
+
+function showLove(){
+
+    document.getElementById("confession").style.display="none";
+
+    const love=document.getElementById("love");
+
+    love.style.display="flex";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+    burst();
+}
+
+
+function showQuestion(){
+
+    document.getElementById("love").style.display="none";
+
+    const question=document.getElementById("question");
+
+    question.style.display="flex";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+    burst();
+}
+
+
+/* YES */
+
+function sayYes(){
+
+    document.getElementById("always").style.display="block";
+
+    for(let i=0;i<35;i++){
+
+        setTimeout(()=>{
+            createHeart();
+        },i*80);
+
+    }
+}
+
+
+/* HEART BURST */
+
+function burst(){
+
+    for(let i=0;i<15;i++){
+
+        setTimeout(()=>{
+            createHeart();
+        },i*100);
+
+    }
+}
+
+</script>
+
+</body>
+</html>
+```
